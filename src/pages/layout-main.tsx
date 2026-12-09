@@ -1,37 +1,16 @@
-import { NavLink, Outlet } from "react-router";
-import Container from "../components/container";
-import Text from "../components/text";
+import { Outlet } from "react-router";
+import Header from "../core-components/header";
+import MainContent from "../core-components/main-content";
+import Footer from "../core-components/footer";
 
 export default function LayoutMain() {
 	return (
 		<div>
-			<Container
-				as='header'
-				className='mt-4 md:mt-20'
-			>
-				Olá mundo - MAIN HEADER
-			</Container>
-			<main className='mt-3 md:mt-8'>
+			<Header />
+			<MainContent>
 				<Outlet />
-			</main>
-			<footer className='flex items-center justify-center gap-4 my-5 md:my-10'>
-				<NavLink to='/'>
-					<Text
-						variant={"body-sm-bold"}
-						className='text-gray-300'
-					>
-						Tarefas
-					</Text>
-				</NavLink>
-				<NavLink to='/componentes'>
-					<Text
-						variant={"body-sm-bold"}
-						className='text-gray-300'
-					>
-						Componentes
-					</Text>
-				</NavLink>
-			</footer>
+			</MainContent>
+			<Footer />
 		</div>
 	);
 }
